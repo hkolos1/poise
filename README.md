@@ -9,8 +9,8 @@
 A quiet macOS menu bar app that uses your AirPods' motion sensors to notice when your head drifts out of a comfortable position, and nudges you when it stays there.
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="https://skillicons.dev/icons?i=swift%2Capple%2Cgithub%2Cbash&theme=light">
-  <img src="https://skillicons.dev/icons?i=swift%2Capple%2Cgithub%2Cbash&theme=dark" alt="Swift, Apple, GitHub, Bash">
+  <source media="(prefers-color-scheme: dark)" srcset="https://skillicons.dev/icons?i=swift%2Cgithub%2Cbash&theme=light">
+  <img src="https://skillicons.dev/icons?i=swift%2Cgithub%2Cbash&theme=dark" alt="Swift, GitHub, Bash">
 </picture>
 
 </div>
@@ -40,17 +40,17 @@ A quiet macOS menu bar app that uses your AirPods' motion sensors to notice when
 
 ## How it works
 
+```mermaid
+flowchart TD
+    A["AirPods motion sensors"] --> B["CMHeadphoneMotionManager<br/>pitch + roll, ~45 Hz"]
+    B --> C["Smoothing<br/>moving average, 0.8 s"]
+    C --> D{"Deviation from<br/>calibrated neutral"}
+    D -- "over the limit for 2 s" --> E["Poor<br/>menu bar icon turns pink"]
+    D -- "over the limit for Alert after" --> F["Notification<br/>at most once per Remind again"]
+    D -- "back below 80% of the limit" --> G["Good"]
 ```
-AirPods IMU ──► CMHeadphoneMotionManager ──► pitch, roll (~45 Hz)
-                                                   │
-                                      EMA smoothing (τ = 0.8 s)
-                                                   │
-                    deviation = √(Δpitch² + Δroll²) vs. calibrated neutral
-                                                   │
-               over limit ≥ 2 s ─► Poor   ·   over limit ≥ Alert after ─► notification
-                                                   │
-                         back below 80 % of limit ─► Good (new episode)
-```
+
+Deviation is `√(Δpitch² + Δroll²)` in degrees, measured against the neutral position you calibrated.
 
 | Setting | Options | What it does |
 |---|---|---|
