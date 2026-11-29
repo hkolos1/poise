@@ -65,6 +65,7 @@ final class PostureMonitor {
         if isCalibrating { calibrationSamples.append((pitch, roll)) }
         evaluator.threshold = settings.sensitivity.threshold
         evaluator.alertDelay = settings.alertDelay
+        evaluator.cooldown = settings.cooldown
         let result = evaluator.update(pitch: pitch, roll: roll, baseline: isCalibrating ? nil : settings.calibration, now: time)
         deviation = evaluator.deviation
         if !isCalibrating { state = result.state }

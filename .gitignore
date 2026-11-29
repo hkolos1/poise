@@ -6,3 +6,4 @@ xcuserdata/
 poc/PoisePoC.app/
 poc/*.log
 poc/series.txt
+Config/Local.xcconfig

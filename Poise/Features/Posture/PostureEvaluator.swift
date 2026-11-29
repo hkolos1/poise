@@ -6,7 +6,7 @@ struct PostureEvaluator {
     var threshold: Double            // degrees of combined pitch/roll deviation
     var alertDelay: TimeInterval     // how long deviation must last before notifying
     var grace: TimeInterval = 2      // how long deviation must last before showing "poor"
-    var cooldown: TimeInterval = 300 // minimum time between notifications
+    var cooldown: TimeInterval = 300 // minimum time between notifications (user setting)
     var smoothing: TimeInterval = 0.8 // EMA time constant
 
     private(set) var deviation: Double = 0

@@ -31,7 +31,7 @@ struct PostureStatusView: View {
                 Spacer(minLength: 0)
             }
 
-            Divider().overlay(Theme.smoke)
+            Divider()
 
             VStack(spacing: 8) {
                 infoRow("airpodspro", "AirPods", trackingText, warn: !tracking)
@@ -41,9 +41,8 @@ struct PostureStatusView: View {
                 }
             }
         }
-        .padding(14)
-        .background(Theme.graphite, in: RoundedRectangle(cornerRadius: 14, style: .continuous))
-        .overlay(RoundedRectangle(cornerRadius: 14, style: .continuous).strokeBorder(Theme.smoke))
+        .padding(16)
+        .glassEffect(.regular.tint(stateTint), in: RoundedRectangle(cornerRadius: 22, style: .continuous))
         .animation(.easeOut(duration: 0.25), value: monitor.state)
     }
 
@@ -99,6 +98,11 @@ struct PostureStatusView: View {
         }
     }
 
+    /// Faint brand tint on the glass card: pink while posture is poor.
+    private var stateTint: Color {
+        measuring && monitor.state == .poor ? Theme.pink.opacity(0.22) : Theme.violet.opacity(0.06)
+    }
+
     private var trackingText: String {
         switch motion.status {
         case .tracking: "Tracking"
@@ -129,7 +133,7 @@ struct DeviationGauge<Center: View>: View {
         let tick = 135 + 270 / range // degrees, clockwise from 3 o'clock
         ZStack {
             Circle().trim(from: 0, to: sweep)
-                .stroke(Theme.smoke, style: StrokeStyle(lineWidth: 8, lineCap: .round))
+                .stroke(.primary.opacity(0.12), style: StrokeStyle(lineWidth: 8, lineCap: .round))
                 .rotationEffect(.degrees(135))
             Circle().trim(from: 0, to: sweep * progress)
                 .stroke(poor ? Theme.pink : Theme.violet, style: StrokeStyle(lineWidth: 8, lineCap: .round))

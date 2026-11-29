@@ -4,16 +4,16 @@ name: Poise
 options:
   bundleIdPrefix: dev.hkolos
   deploymentTarget:
-    macOS: "14.0"
+    macOS: "26.0"   # Liquid Glass
   createIntermediateGroups: true
+configFiles:
+  Debug: Config/Signing.xcconfig
+  Release: Config/Signing.xcconfig
 settings:
   base:
     SWIFT_VERSION: "6.0"
     MARKETING_VERSION: "1.0"
     CURRENT_PROJECT_VERSION: "1"
-    CODE_SIGN_STYLE: Manual
-    CODE_SIGN_IDENTITY: "-"          # "Sign to Run Locally"; see README.md
-    DEVELOPMENT_TEAM: ""
 targets:
   Poise:
     type: application

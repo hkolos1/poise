@@ -29,12 +29,15 @@ final class SettingsStore {
         }
     }
 
-    static let alertDelays: [TimeInterval] = [15, 30, 60, 120, 300]
+    static let alertDelays: [TimeInterval] = [15, 30, 60, 120]
+    /// Minimum time between two notifications.
+    static let cooldowns: [TimeInterval] = [60, 300, 900, 1800]
 
     @ObservationIgnored private let defaults = UserDefaults.standard
 
     var sensitivity: Sensitivity { didSet { defaults.set(sensitivity.rawValue, forKey: "sensitivity") } }
     var alertDelay: TimeInterval { didSet { defaults.set(alertDelay, forKey: "alertDelay") } }
+    var cooldown: TimeInterval { didSet { defaults.set(cooldown, forKey: "cooldown") } }
     var notificationsEnabled: Bool { didSet { defaults.set(notificationsEnabled, forKey: "notificationsEnabled") } }
     var appearance: Appearance {
         didSet { defaults.set(appearance.rawValue, forKey: "appearance"); applyAppearance() }
@@ -50,7 +53,10 @@ final class SettingsStore {
 
     init() {
         sensitivity = Sensitivity(rawValue: defaults.string(forKey: "sensitivity") ?? "") ?? .medium
-        alertDelay = defaults.object(forKey: "alertDelay") as? TimeInterval ?? 30
+        let storedDelay = defaults.object(forKey: "alertDelay") as? TimeInterval ?? 30
+        alertDelay = Self.alertDelays.contains(storedDelay) ? storedDelay : 30
+        let storedCooldown = defaults.object(forKey: "cooldown") as? TimeInterval ?? 300
+        cooldown = Self.cooldowns.contains(storedCooldown) ? storedCooldown : 300
         notificationsEnabled = defaults.object(forKey: "notificationsEnabled") as? Bool ?? true
         appearance = Appearance(rawValue: defaults.string(forKey: "appearance") ?? "") ?? .system
         calibration = defaults.data(forKey: "calibration").flatMap { try? JSONDecoder().decode(CalibrationData.self, from: $0) }

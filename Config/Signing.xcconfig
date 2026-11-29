@@ -1,0 +1,10 @@
+// Code signing. Notifications and the Motion permission are tied to a stable signature,
+// so sign with your own (free) "Apple Development" certificate.
+// Put your team ID in Config/Local.xcconfig (git-ignored):
+//     DEVELOPMENT_TEAM = ABCDE12345
+// No certificate? Use CODE_SIGN_IDENTITY = - there (ad-hoc; notifications won't work).
+CODE_SIGN_STYLE = Manual
+CODE_SIGN_IDENTITY = Apple Development
+DEVELOPMENT_TEAM =
+
+#include? "Local.xcconfig"

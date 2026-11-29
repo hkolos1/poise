@@ -7,39 +7,57 @@ struct MenuBarView: View {
     let monitor: PostureMonitor
 
     private let version = Bundle.main.object(forInfoDictionaryKey: "CFBundleShortVersionString") as? String ?? "dev"
-    private let controlWidth: CGFloat = 168
+    private let controlWidth: CGFloat = 180
 
     var body: some View {
-        VStack(alignment: .leading, spacing: 14) {
-            header
-            PostureStatusView(monitor: monitor)
-            calibrateButton
-            settingsCard
-            footer
+        // No background of its own: the menu bar window is system Liquid Glass; cards and buttons add glass on top.
+        GlassEffectContainer(spacing: 14) {
+            VStack(alignment: .leading, spacing: 14) {
+                header
+                PostureStatusView(monitor: monitor)
+                calibrateButton
+                settingsCard
+                footer
+            }
         }
         .padding(16)
         .frame(width: 340)
-        .background(Theme.ink)
         .tint(Theme.violet)
     }
 
+    /// App icon with a status dot, name, and a live status line in place of a separate badge.
     private var header: some View {
-        HStack(spacing: 10) {
-            Image(nsImage: NSApp.applicationIconImage).resizable().frame(width: 32, height: 32)
-            VStack(alignment: .leading, spacing: 0) {
+        let status = monitor.motion.status
+        let on = status == .tracking
+        return HStack(spacing: 11) {
+            Image(nsImage: NSApp.applicationIconImage)
+                .resizable().frame(width: 34, height: 34)
+                .overlay(alignment: .bottomTrailing) {
+                    Circle()
+                        .fill(on ? Theme.lilac : Color.gray)
+                        .frame(width: 10, height: 10)
+                        .overlay(Circle().stroke(Color(nsColor: .windowBackgroundColor), lineWidth: 2))
+                        .offset(x: 1, y: 1)
+                }
+                .accessibilityHidden(true)
+            VStack(alignment: .leading, spacing: 1) {
                 Text("Poise").font(.headline)
-                Text("Stay naturally aligned.").font(.caption).foregroundStyle(.secondary)
+                Text(Self.statusLine(status))
+                    .font(.caption)
+                    .foregroundStyle(on ? Theme.lilac : .secondary)
+                    .contentTransition(.opacity)
             }
             Spacer()
-            let on = monitor.motion.status == .tracking
-            HStack(spacing: 5) {
-                Circle().fill(on ? Theme.lilac : Color.secondary).frame(width: 6, height: 6)
-                Text(on ? "Tracking" : "Paused")
-            }
-            .font(.caption.weight(.medium))
-            .foregroundStyle(on ? Theme.lilac : .secondary)
-            .padding(.horizontal, 9).padding(.vertical, 4)
-            .background((on ? Theme.violet : Color.secondary).opacity(0.14), in: Capsule())
+        }
+        .animation(.easeOut(duration: 0.2), value: on)
+    }
+
+    private static func statusLine(_ status: HeadphoneMotionService.Status) -> String {
+        switch status {
+        case .tracking: "Tracking head motion"
+        case .waiting: "Waiting for AirPods"
+        case .denied: "Motion access needed"
+        case .unsupported: "Not supported on this Mac"
         }
     }
 
@@ -51,7 +69,7 @@ struct MenuBarView: View {
         .controlSize(.large)
         .disabled(monitor.motion.status != .tracking || monitor.isCalibrating)
         // Prominent only when calibration is the next step.
-        if settings.calibration == nil { button.buttonStyle(.borderedProminent) } else { button.buttonStyle(.bordered) }
+        if settings.calibration == nil { button.buttonStyle(.glassProminent) } else { button.buttonStyle(.glass) }
     }
 
     private var settingsCard: some View {
@@ -67,8 +85,16 @@ struct MenuBarView: View {
                 Picker("Alert after", selection: $settings.alertDelay) {
                     ForEach(SettingsStore.alertDelays, id: \.self) { Text(Self.duration($0)).tag($0) }
                 }
-                .pickerStyle(.menu).fixedSize()
+                .pickerStyle(.segmented).frame(width: controlWidth)
             }
+            separator
+            row("Remind again") {
+                Picker("Remind again", selection: $settings.cooldown) {
+                    ForEach(SettingsStore.cooldowns, id: \.self) { Text(Self.duration($0)).tag($0) }
+                }
+                .pickerStyle(.segmented).frame(width: controlWidth)
+            }
+            .help("Minimum time between two posture notifications")
             separator
             row("Notifications") {
                 Toggle("Notifications", isOn: $settings.notificationsEnabled)
@@ -95,9 +121,8 @@ struct MenuBarView: View {
         .labelsHidden()
         .toggleStyle(.switch)
         .controlSize(.small)
-        .padding(.horizontal, 14)
-        .background(Theme.graphite, in: RoundedRectangle(cornerRadius: 14, style: .continuous))
-        .overlay(RoundedRectangle(cornerRadius: 14, style: .continuous).strokeBorder(Theme.smoke))
+        .padding(.horizontal, 16)
+        .glassEffect(.regular, in: RoundedRectangle(cornerRadius: 22, style: .continuous))
     }
 
     private func row<Control: View>(_ title: String, @ViewBuilder control: () -> Control) -> some View {
@@ -109,12 +134,12 @@ struct MenuBarView: View {
         .frame(minHeight: 40)
     }
 
-    private var separator: some View { Divider().overlay(Theme.smoke) }
+    private var separator: some View { Divider() }
 
     private var footer: some View {
         VStack(alignment: .leading, spacing: 6) {
             HStack {
-                Text("Poise \(version)")
+                Text("Poise \(version) · Stay naturally aligned.")
                 Spacer()
                 Button("Quit Poise") { NSApp.terminate(nil) }
                     .buttonStyle(.borderless)
@@ -129,6 +154,7 @@ struct MenuBarView: View {
     }
 
     private static func duration(_ s: TimeInterval) -> String {
-        s < 60 ? "\(Int(s)) s" : "\(Int(s / 60)) min"
+        s < 60 ? "\(Int(s))s" : "\(Int(s / 60))m"
     }
 }
+
