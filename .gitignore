@@ -1,0 +1,8 @@
+.DS_Store
+build/
+.build/
+xcuserdata/
+*.xcuserstate
+poc/PoisePoC.app/
+poc/*.log
+poc/series.txt

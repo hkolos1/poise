@@ -1,0 +1,62 @@
+# Source of truth for Poise.xcodeproj. After adding/removing files or changing settings:
+#   xcodegen generate
+name: Poise
+options:
+  bundleIdPrefix: dev.hkolos
+  deploymentTarget:
+    macOS: "14.0"
+  createIntermediateGroups: true
+settings:
+  base:
+    SWIFT_VERSION: "6.0"
+    MARKETING_VERSION: "1.0"
+    CURRENT_PROJECT_VERSION: "1"
+    CODE_SIGN_STYLE: Manual
+    CODE_SIGN_IDENTITY: "-"          # "Sign to Run Locally"; see README.md
+    DEVELOPMENT_TEAM: ""
+targets:
+  Poise:
+    type: application
+    platform: macOS
+    sources:
+      - path: Poise
+        excludes:
+          - "Resources/Brand/*.svg"
+          - "Resources/Brand/*.png"
+          - "Resources/Brand/*.md"
+          - "Info.plist"
+    info:
+      path: Poise/Info.plist
+      properties:
+        CFBundleName: Poise
+        CFBundleDisplayName: Poise
+        CFBundleIconFile: AppIcon
+        CFBundleShortVersionString: $(MARKETING_VERSION)
+        CFBundleVersion: $(CURRENT_PROJECT_VERSION)
+        LSUIElement: true
+        LSApplicationCategoryType: public.app-category.utilities
+        NSMotionUsageDescription: Poise reads your AirPods' head motion to estimate head posture. Data never leaves this Mac.
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: dev.hkolos.poise
+        ENABLE_HARDENED_RUNTIME: YES
+        GENERATE_INFOPLIST_FILE: NO
+  PoiseTests:
+    type: bundle.unit-test
+    platform: macOS
+    sources: [Tests/PoiseTests]
+    dependencies:
+      - target: Poise
+    settings:
+      base:
+        TEST_HOST: $(BUILT_PRODUCTS_DIR)/Poise.app/Contents/MacOS/Poise
+        BUNDLE_LOADER: $(TEST_HOST)
+        GENERATE_INFOPLIST_FILE: YES
+schemes:
+  Poise:
+    build:
+      targets:
+        Poise: all
+        PoiseTests: [test]
+    test:
+      targets: [PoiseTests]

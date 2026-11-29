@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024" width="1024" height="1024">
+ <defs>
+  <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1E1A29"/><stop offset="1" stop-color="#0C0B10"/></linearGradient>
+  <radialGradient id="glow" cx=".5" cy=".86" r=".55"><stop offset="0" stop-color="#8B6BFF" stop-opacity=".55"/><stop offset=".6" stop-color="#8B6BFF" stop-opacity=".08"/><stop offset="1" stop-color="#8B6BFF" stop-opacity="0"/></radialGradient>
+  <radialGradient id="body" cx=".38" cy=".3" r=".8"><stop offset="0" stop-color="#FFFFFF"/><stop offset=".6" stop-color="#F0EDF7"/><stop offset="1" stop-color="#C3B9DC"/></radialGradient>
+  <linearGradient id="stem" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#FFFFFF"/><stop offset=".55" stop-color="#EEEAF6"/><stop offset="1" stop-color="#B9AED3"/></linearGradient>
+  <radialGradient id="tip" cx=".55" cy=".35" r=".8"><stop offset="0" stop-color="#FFFFFF"/><stop offset=".65" stop-color="#E6E1F0"/><stop offset="1" stop-color="#B4AAC9"/></radialGradient>
+  <linearGradient id="mesh" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#9A93AA"/><stop offset="1" stop-color="#7A7290"/></linearGradient>
+  <pattern id="dots" width="1.1" height="1.1" patternUnits="userSpaceOnUse"><circle cx=".55" cy=".55" r=".28" fill="#1E1B26" fill-opacity=".45"/></pattern>
+  <filter id="sh" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur in="SourceAlpha" stdDeviation="2"/><feOffset dy="3"/><feComponentTransfer><feFuncA type="linear" slope=".5"/></feComponentTransfer><feMerge><feMergeNode/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+  <filter id="tsh" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur in="SourceAlpha" stdDeviation="1.6"/><feOffset dx="1.5" dy="1.8"/><feComponentTransfer><feFuncA type="linear" slope=".3"/></feComponentTransfer><feMerge><feMergeNode/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+  <clipPath id="sq"><rect x="100" y="100" width="824" height="824" rx="185"/></clipPath>
+ </defs>
+ <g clip-path="url(#sq)"><rect width="1024" height="1024" fill="url(#bg)"/><rect width="1024" height="1024" fill="url(#glow)"/></g>
+ <rect x="100.5" y="100.5" width="823" height="823" rx="185" fill="none" stroke="#FFFFFF" stroke-opacity=".07"/>
+ <g transform="translate(512 548) scale(6.9) translate(-40 -50)" filter="url(#sh)">
+  <rect x="39.6" y="40" width="16" height="55" rx="8" fill="url(#stem)"/>
+  <ellipse cx="47.6" cy="31.3" rx="26" ry="23" transform="rotate(-25 47.6 31.3)" fill="url(#body)"/>
+  <rect x="47" y="18.5" width="19" height="6.4" rx="3.2" fill="#15131B" transform="rotate(-28 56.5 21.7)"/>
+  <g filter="url(#tsh)">
+   <ellipse cx="25" cy="43" rx="16.5" ry="18.5" transform="rotate(-25 25 43)" fill="url(#tip)" stroke="#B3A9C8" stroke-width=".5"/>
+   <ellipse cx="15.4" cy="47.6" rx="4.7" ry="7.8" transform="rotate(-30 15.4 47.6)" fill="url(#mesh)" stroke="#3A3547" stroke-width=".7"/>
+  </g>
+ </g>
+ <circle cx="512" cy="190" r="16" fill="#FF8AD0"/>
+</svg>
