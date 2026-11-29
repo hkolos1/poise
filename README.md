@@ -9,8 +9,8 @@
 A quiet macOS menu bar app that uses your AirPods' motion sensors to notice when your head drifts out of a comfortable position, and nudges you when it stays there.
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="https://skillicons.dev/icons?i=swift%2Cgithub%2Cbash&theme=light">
-  <img src="https://skillicons.dev/icons?i=swift%2Cgithub%2Cbash&theme=dark" alt="Swift, GitHub, Bash">
+  <source media="(prefers-color-scheme: dark)" srcset="docs/images/stack-light.svg">
+  <img src="docs/images/stack-dark.svg" height="48" alt="macOS, Swift, GitHub, Bash">
 </picture>
 
 </div>
