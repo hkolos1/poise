@@ -1,12 +1,12 @@
 <div align="center">
 
-<img src="docs/images/icon.png" width="128" alt="Poise app icon">
+<img src="docs/images/banner.jpg" width="100%" alt="Poise: stay naturally aligned. Posture nudges from your AirPods, right in the macOS menu bar.">
 
-# Poise
-
-**Stay naturally aligned.**
+<br>
 
 A quiet macOS menu bar app that uses your AirPods' motion sensors to notice when your head drifts out of a comfortable position, and nudges you when it stays there.
+
+<br>
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="docs/images/stack-light.svg">
@@ -14,12 +14,6 @@ A quiet macOS menu bar app that uses your AirPods' motion sensors to notice when
 </picture>
 
 </div>
-
-<br>
-
-<p align="center">
-  <img src="docs/images/hero.png" alt="Poise open from the macOS menu bar, showing a Good posture state" width="100%">
-</p>
 
 ## Features
 
